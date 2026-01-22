@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Deepika Saha</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<!-- ===== ADMIN NAVBAR ===== -->
+<nav class="admin-navbar">
+  <div class="admin-nav-container">
+    <span class="admin-logo">Deepika Admin</span>
+    <ul class="admin-links">
+      <li><a href="/">View Site</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="admin-container">
+  <h1>Contact Messages</h1>
+  <p class="subtitle">Messages submitted through the portfolio contact form</p>
+
+  {% if messages %}
+    <div class="table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for msg in messages %}
+          <tr>
+            <td>{{ msg['name'] | e }}</td>
+            <td>{{ msg['email'] | e }}</td>
+            <td>{{ msg['message'] | e }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-state">No messages received yet.</p>
+  {% endif %}
+</main>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+}
+
+.login-left {
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-left input,
+.login-left button {
+  padding: 12px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.login-right {
+  background: url("/static/login1.jpg") center/cover no-repeat;
+  transition: background-image 0.4s ease;
+}
+
+.login-right.swap {
+  background-image: url("/static/login2.jpg");
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}

@@ -1,0 +1,207 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deepika Saha | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body {
+  background-image: url('images/background.jpg');
+}
+</style>
+<style>
+footer {
+  background-image: url('images/footer-bg.jpg'); /* adjust path if needed */
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+</style>
+</head>
+
+<body>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <span class="logo">Deepika</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/admin" class="admin-link">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="darkToggle" class="dark-btn">🌙</button>
+      <div class="menu-toggle" id="menuToggle">☰</div>
+    </div>
+  </div>
+</nav>
+<!-- HEADER / HERO SECTION -->
+<header class="hero">
+  <div class="hero-text">
+    <h1>Deepika Saha</h1>
+    <h4>Computer Science Undergraduate & Aspiring Full Stack Developer</h4>
+     <p class="typing-text">
+      <span id="typing"></span>
+    </p>
+    <a href="{{ url_for('static', filename='resume.pdf') }}"
+   target="_blank"
+   class="btn primary">
+  View Resume
+</a>
+
+  </div>
+</header>
+
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section">
+  <h2>About Me</h2>
+  <p>
+    I am a Computer Science undergraduate and an aspiring Full Stack Developer with hands-on experience in building functional and user-focused web applications. I work with HTML, CSS, JavaScript, Flask, and SQLite to design clean frontend interfaces and reliable backend systems.
+
+I have built backend logic for contact forms, handled database storage, implemented server-side validation, and developed email notification systems using Flask and SMTP. These projects have helped me understand how real-world web applications manage data flow between frontend and backend components.
+
+I also have foundational knowledge of machine learning and have worked on image classification projects using CNNs, integrating trained models into Flask-based web applications. I enjoy learning new technologies, collaborating in team environments, and continuously improving my technical and problem-solving skills.
+
+I am currently seeking internship opportunities where I can apply my skills, gain industry exposure, and grow as a full stack developer.
+  </p>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="section light">
+  <h2>Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>Programming Languages</h3>
+      <p>Python, JavaScript</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Web Development</h3>
+      <p>
+        HTML, CSS, Flask, REST APIs, SQLite<br>
+        Backend logic, form handling, frontend-backend integration
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Tools & Platforms</h3>
+      <p>Git, GitHub</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Currently Learning</h3>
+      <p>ReactJS, Advanced Frontend Development Concepts</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Additional Knowledge</h3>
+      <p>Machine Learning fundamentals, CNN basics, Image Classification, OpenCV</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="section">
+  <h2>Projects</h2>
+
+  <h3 class="project-category">Backend / Full Stack</h3>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <h4>Portfolio Contact Backend</h4>
+      <p>
+        Built a Flask-based backend to handle contact form submissions with
+        secure data storage using SQLite. Implemented server-side validation
+        and integrated frontend and backend using POST requests.
+      </p>
+      <p><strong>Impact:</strong> Created a real-world backend system suitable for production-ready portfolio websites.</p>
+    </div>
+
+    <div class="project-card">
+      <h4>Email Notification System</h4>
+      <p>
+        Developed a real-time email notification system using Flask and SMTP
+        to send alerts for form submissions. Implemented secure authentication
+        and error handling.
+      </p>
+      <p><strong>Impact:</strong> Improved communication flow and responsiveness in web applications.</p>
+    </div>
+
+  </div>
+
+  <h3 class="project-category">Machine Learning & Team Projects</h3>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <h4>Brain Tumor Detection</h4>
+      <p>
+        Implemented an image classification system using CNNs with image
+        preprocessing via OpenCV. Integrated the trained model into a Flask-based
+        web application.
+      </p>
+      <p><strong>Impact:</strong> Demonstrated integration of machine learning models with web applications.</p>
+    </div>
+
+    <div class="project-card">
+      <h4>C.H.E.T.N.A. – Cognitive Health Evaluation System</h4>
+      <p>
+        Contributed to backend logic and assisted with frontend development as
+        part of a six-member team during a 36-hour hackathon.
+      </p>
+      <p><strong>Impact:</strong> Gained experience in teamwork, rapid development, and collaborative problem-solving.</p>
+    </div>
+
+    <div class="project-card">
+      <h4>V.A.S.T.R.A. – Visual Assistant System for Apparel</h4>
+      <p>
+        Assisted in backend integration, data handling, and UI development in
+        a team-based project environment.
+      </p>
+      <p><strong>Impact:</strong> Strengthened understanding of real-world project workflows and collaboration.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section light">
+  <h2>Contact Me</h2>
+
+  <p class="contact-intro">
+    I am actively seeking internship opportunities in full stack or backend development.
+    If you’re looking for a motivated developer or would like to discuss a project,
+    feel free to reach out using the form below.
+  </p>
+
+  {% if success %}
+    <p class="success-msg">✅ Message sent successfully!</p>
+  {% endif %}
+
+  <form action="/contact" method="POST" class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn primary">Send Message</button>
+  </form>
+</section>
+
+
+<footer class="footer" style="background-image: url('{{ url_for('static', filename='images/footer-bg.jpg') }}');">
+  <p>© 2026 Deepika Saha</p>
+</footer>
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
